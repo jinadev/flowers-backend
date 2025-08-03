@@ -1,0 +1,43 @@
+{
+    "kind": "collectionType",
+    "collectionName": "flowers",
+    "info": {
+        "singularName": "flower",
+        "pluralName": "flowers",
+        "displayName": "Flower"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "name": {
+            "type": "string"
+        },
+        "description": {
+            "type": "blocks"
+        },
+        "price": {
+            "type": "decimal"
+        },
+        "image": {
+            "type": "media",
+            "multiple": false,
+            "allowedTypes": [
+                "images",
+                "files",
+                "videos",
+                "audios"
+            ]
+        },
+        "available": {
+            "type": "boolean"
+        },
+        "bookings": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::booking.booking",
+            "mappedBy": "flowers"
+        }
+    }
+}
